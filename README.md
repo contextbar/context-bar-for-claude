@@ -6,18 +6,39 @@
 
 **Know when to hand over a long Claude thread, before it eats your limits.**
 
-A slim bar above the typing box on claude.ai. Real token counts in Projects and Claude Code, estimates in normal chats.<br>
-Unofficial and free. Your data stays in your browser.
+A free browser extension that adds a slim bar above the typing box on claude.ai. It shows how big your thread has grown and tells you when to start a fresh one.<br>
+Real token counts in Projects and Claude Code, estimates in normal chats.
+
+[**How to install**](#install) · [Where it works](#where-it-works) · [Privacy](#privacy)
+
+Unofficial. Your data stays in your browser.
 
 [![Tests](https://github.com/nikhilkerketta/context-bar-for-claude/actions/workflows/test.yml/badge.svg)](https://github.com/nikhilkerketta/context-bar-for-claude/actions/workflows/test.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-4f8cff.svg)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/nikhilkerketta/context-bar-for-claude?color=4f8cff)](https://github.com/nikhilkerketta/context-bar-for-claude/releases/latest)
 
 <img src="docs/images/growing.gif" width="760" alt="The bar above the typing box fills from normal, to an amber Wrap up, to a red Hand over now as a thread grows">
 
 <sub>The real interface with invented demo data.</sub>
 
 </div>
+
+## Who it's for
+
+People who run long threads in Claude Projects, or long Claude Code sessions in the browser, and want to know when to move to a new one. You don't need to know how to code.
+
+## Why
+
+Claude re-reads the whole thread every time you send a message. The longer the thread, the more of your plan's limit each message uses, and nothing on the page tells you when that has become expensive.
+
+Claude measures text in **tokens**, small pieces of words. **Handing over** means asking Claude for a short summary, then pasting it into a new thread and carrying on there.
+
+Context Bar remembers how big each thread was when it started. It tells you to **wrap up** as the thread grows, and to **hand over** to a fresh one once it has grown by 120k tokens. You can change that number.
+
+| | |
+|---|---|
+| Normal | <img src="docs/images/state-normal-light.png" alt="141.2k of 218.4k, 28%, idle 3 minutes, week 61%"> |
+| Wrap up | <img src="docs/images/state-wrap-light.png" alt="An amber bar that says Wrap up"> |
+| Hand over now | <img src="docs/images/state-over-light.png" alt="A red bar that says Hand over now"> |
 
 ## Where it works
 
@@ -39,18 +60,6 @@ In **normal chats**, claude.ai does not share token counts, so the bar shows a r
 - If you install the bar when a thread is already long, its starting size is a guess, marked "est.".
 - Dollar figures are API list prices, checked on 22 December 2026. They are not what a subscription charges you.
 
-## Why
-
-Claude re-reads the whole thread every time you send a message. The longer the thread, the more each message uses, and nothing on the page tells you when it has become expensive.
-
-Context Bar remembers how big each thread was when it started. It tells you to **wrap up** as the thread grows, and to **hand over** to a fresh one once it has grown by 120k tokens. You can change that number.
-
-| | |
-|---|---|
-| Normal | <img src="docs/images/state-normal-light.png" alt="141.2k of 218.4k, 28%, idle 3 minutes, week 61%"> |
-| Wrap up | <img src="docs/images/state-wrap-light.png" alt="An amber bar that says Wrap up"> |
-| Hand over now | <img src="docs/images/state-over-light.png" alt="A red bar that says Hand over now"> |
-
 ## What you get
 
 - **A hand-over warning** for each thread, with a red dot on the browser tab when you are past it.
@@ -67,12 +76,18 @@ Context Bar remembers how big each thread was when it started. It tells you to *
 
 ## Install
 
-Works in Chrome, Brave, Edge and other Chromium browsers, version 111 or newer.
+You need a computer with Chrome, Brave, Edge or another Chromium browser, version 111 or newer. It isn't in the Chrome Web Store yet, so you add it by hand:
 
-1. Download the `.zip` from the [latest release](https://github.com/nikhilkerketta/context-bar-for-claude/releases/latest) and unzip it.
-2. Open `chrome://extensions` (or `brave://extensions`, `edge://extensions`) and turn on **Developer mode**.
-3. Click **Load unpacked** and pick the unzipped folder.
-4. Refresh any claude.ai tabs you have open.
+1. [**Download the ZIP**](https://github.com/nikhilkerketta/context-bar-for-claude/archive/refs/heads/main.zip).
+2. Unzip it. On Windows, right-click the file and choose **Extract All**. Put the folder somewhere you will keep it, because the extension stops working if you delete it.
+3. Type `chrome://extensions` in the address bar and press Enter. In Brave use `brave://extensions`, in Edge `edge://extensions`.
+4. Turn on **Developer mode**. It's a switch on that page.
+5. Click **Load unpacked** and choose the folder that has `manifest.json` directly inside it. After unzipping, that can be a folder within a folder.
+6. Open [claude.ai](https://claude.ai), or refresh it if it's already open. The bar appears above the typing box.
+
+**No bar?** Check that "Context Bar for Claude (unofficial)" is switched on in the extensions page, then refresh claude.ai.
+
+**To update,** download the ZIP again, replace the files in the same folder, and press the reload arrow on the extension's card. **To uninstall,** click **Remove** on that card.
 
 Press **Details** on the bar for the full panel, or type `/usage` in the box and press Enter. It doesn't work in the Claude desktop app.
 
