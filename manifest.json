@@ -3,7 +3,7 @@
   "name": "Context Bar for Claude (unofficial)",
   "short_name": "Context Bar",
   "version": "1.0.0",
-  "description": "Know when to hand over a long Claude thread. Context size, cache timer and plan limits above the typing box on claude.ai.",
+  "description": "Unofficial. Shows thread size on claude.ai and when to hand over. Real counts in Projects and Code, estimates in normal chats.",
   "homepage_url": "https://github.com/nikhilkerketta/context-bar-for-claude",
   "minimum_chrome_version": "111",
   "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },

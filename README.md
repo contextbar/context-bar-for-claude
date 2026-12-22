@@ -6,7 +6,8 @@
 
 **Know when to hand over a long Claude thread, before it eats your limits.**
 
-A slim bar above the typing box on claude.ai. Unofficial and free. Your data stays in your browser.
+A slim bar above the typing box on claude.ai. Real token counts in Projects and Claude Code, estimates in normal chats.<br>
+Unofficial and free. Your data stays in your browser.
 
 [![Tests](https://github.com/nikhilkerketta/context-bar-for-claude/actions/workflows/test.yml/badge.svg)](https://github.com/nikhilkerketta/context-bar-for-claude/actions/workflows/test.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-4f8cff.svg)](LICENSE)
@@ -17,6 +18,26 @@ A slim bar above the typing box on claude.ai. Unofficial and free. Your data sta
 <sub>The real interface with invented demo data.</sub>
 
 </div>
+
+## Where it works
+
+Context Bar is built for **threads in Claude Projects** and **Claude Code sessions on the web**. There it reads token counts from claude.ai and warns you when it is time to hand over.
+
+In **normal chats**, claude.ai does not share token counts, so the bar shows a rough estimate marked with ≈, which can read low.
+
+| Where you are | Token counts | Hand-over warning |
+|---|---|---|
+| A thread in a Claude Project | Read from claude.ai | Yes |
+| A Claude Code session on the web | Read from claude.ai | Yes |
+| A project's main chat | Read from claude.ai | No, claude.ai summarises it for you |
+| A normal chat | **Estimate**, about 4 characters per token of visible text | Yes, based on the estimate |
+
+"Claude Projects" here means the newer kind, with a main chat plus threads, at `claude.ai/code/project/...`. Any chat that opens at `claude.ai/chat/...` gets the estimate.
+
+- Plan limits are read from claude.ai everywhere.
+- The cache timer is an estimate. Switch it between 5 and 60 minutes in Details.
+- If you install the bar when a thread is already long, its starting size is a guess, marked "est.".
+- Dollar figures are API list prices, checked on 22 December 2026. They are not what a subscription charges you.
 
 ## Why
 
@@ -43,19 +64,6 @@ Context Bar remembers how big each thread was when it started. It tells you to *
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/details-dark.png">
   <img src="docs/images/details-light.png" alt="The Details panel: context, tokens by type, API list-price value, cache timer and plan limits">
 </picture>
-
-## How accurate is it?
-
-| Where | Context and tokens |
-|---|---|
-| Claude Code sessions on the web | Read from claude.ai |
-| Threads and project chat in claude.ai projects | Read from claude.ai |
-| Normal chats | **Estimate**, about 4 characters per token of visible text. claude.ai gives the page no token counts here |
-
-- Plan limits are read from claude.ai everywhere.
-- The cache timer is an estimate. Switch it between 5 and 60 minutes in Details.
-- If you install the bar when a thread is already long, its starting size is a guess, marked "est.".
-- Dollar figures are API list prices, checked on 22 December 2026. They are not what a subscription charges you.
 
 ## Install
 
