@@ -1,4 +1,4 @@
-# Push a tag such as v1.0.1 to build the .zip and publish a release.
+# Push a tag such as v1.0.1, or publish a release on github.com, to build and attach the .zip.
 name: Release
 on:
   push:
@@ -15,6 +15,10 @@ jobs:
           node-version: 22
       - run: npm test
       - run: npm run package
-      - run: gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag --title "$GITHUB_REF_NAME" --notes "See [CHANGELOG.md](https://github.com/$GITHUB_REPOSITORY/blob/main/CHANGELOG.md)."
+      # A release made on github.com creates its own tag, so it may already exist.
+      - run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --notes "See [CHANGELOG.md](https://github.com/$GITHUB_REPOSITORY/blob/main/CHANGELOG.md)."
+          gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber
         env:
           GH_TOKEN: ${{ github.token }}
