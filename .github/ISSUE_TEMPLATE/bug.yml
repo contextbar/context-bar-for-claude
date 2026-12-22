@@ -1,0 +1,24 @@
+name: Something is wrong
+description: Missing numbers, wrong numbers, or a bar in the wrong place
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please don't paste real session, thread or organization ids, and crop private text out of screenshots.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where does it happen?
+      options: [Normal chat, Claude Code session on the web, Project thread, Project chat, Everywhere]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you see, and what did you expect?
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Extension version and browser
+      description: The version is at the bottom of Details.
+    validations: { required: true }

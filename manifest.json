@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Context Bar for Claude (unofficial)",
+  "short_name": "Context Bar",
+  "version": "1.0.0",
+  "description": "Know when to hand over a long Claude thread. Context size, cache timer and plan limits above the typing box on claude.ai.",
+  "homepage_url": "https://github.com/nikhilkerketta/context-bar-for-claude",
+  "minimum_chrome_version": "111",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "permissions": ["storage", "unlimitedStorage"],
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["src/page-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": [
+        "src/util.js",
+        "src/store.js",
+        "src/pricing.js",
+        "src/history.js",
+        "src/tracker.js",
+        "src/claude-api.js",
+        "src/view.js",
+        "src/main.js"
+      ],
+      "css": ["src/bar.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

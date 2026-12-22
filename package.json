@@ -1,0 +1,15 @@
+{
+  "name": "context-bar-for-claude",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser extension: know when to hand over a long Claude thread.",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node demo/server.mjs",
+    "package": "sh scripts/package.sh",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
