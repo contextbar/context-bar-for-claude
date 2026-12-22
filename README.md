@@ -15,6 +15,7 @@ Unofficial. Your data stays in your browser.
 
 [![Tests](https://github.com/contextbar/context-bar-for-claude/actions/workflows/test.yml/badge.svg)](https://github.com/contextbar/context-bar-for-claude/actions/workflows/test.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-4f8cff.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/contextbar/context-bar-for-claude?color=4f8cff)](https://github.com/contextbar/context-bar-for-claude/releases/latest)
 
 <img src="docs/images/growing.gif" width="760" alt="The bar above the typing box fills from normal, to an amber Wrap up, to a red Hand over now as a thread grows">
 
@@ -78,11 +79,11 @@ In **normal chats**, claude.ai does not share token counts, so the bar shows a r
 
 You need a computer with Chrome, Brave, Edge or another Chromium browser, version 111 or newer. It isn't in the Chrome Web Store yet, so you add it by hand:
 
-1. [**Download the ZIP**](https://github.com/contextbar/context-bar-for-claude/archive/refs/heads/main.zip).
+1. Go to the [**latest release**](https://github.com/contextbar/context-bar-for-claude/releases/latest) and, under **Assets**, click the file that starts with `context-bar-for-claude`.
 2. Unzip it. On Windows, right-click the file and choose **Extract All**. Put the folder somewhere you will keep it, because the extension stops working if you delete it.
 3. Type `chrome://extensions` in the address bar and press Enter. In Brave use `brave://extensions`, in Edge `edge://extensions`.
 4. Turn on **Developer mode**. It's a switch on that page.
-5. Click **Load unpacked** and choose the folder that has `manifest.json` directly inside it. After unzipping, that can be a folder within a folder.
+5. Click **Load unpacked** and choose the folder that has `manifest.json` directly inside it.
 6. Open [claude.ai](https://claude.ai), or refresh it if it's already open. The bar appears above the typing box.
 
 **No bar?** Check that "Context Bar for Claude (unofficial)" is switched on in the extensions page, then refresh claude.ai.
